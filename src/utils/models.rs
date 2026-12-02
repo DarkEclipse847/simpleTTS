@@ -34,7 +34,7 @@ impl ManifestItem{
             audio_filepath: audio_path,
             text: raw.text,
             normalized_text: raw.normalized_text,
-            duration: duration
+            duration
         })
     }
 }
@@ -72,5 +72,11 @@ impl RussianTokenizer {
         alphabet.push('❌'); //unknown
         alphabet.extend(" .,!?-\"".chars());
         Self { alphabet }
+    }
+    pub fn encode(&self, text: &str) -> Vec<usize>{
+        text.to_lowercase()
+            .chars()
+            .map(|char| self.alphabet.iter().position(|&matching| matching == char).unwrap_or(1))
+            .collect()
     }
 }

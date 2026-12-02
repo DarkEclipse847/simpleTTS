@@ -5,3 +5,4 @@
 Core concepts:
     - Model trains using online preprocessing(lazy loading)
     - Model will run and train on CPU
+    - No vocoder, just Griffin-Lim algo to create wav(NNLS+FGLA+LWS) OR use lightweight vocoder
