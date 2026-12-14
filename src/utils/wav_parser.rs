@@ -44,15 +44,17 @@ pub fn raw_data_to_spectrogram(
         .unwrap()
         .to_vec();
     let arr_2d = Array2::<f64>::from_shape_vec((data.n_bins().get(), data.n_frames().get()), data_vec)?;
-    if data.n_frames() < NonZero::new(max_frames).unwrap() {
-        let mut arr_2d_with_padding_empty = Array2::<f64>::from_elem((max_frames, data.n_bins().get()), -80.0);
-        let mut arr_2d_with_padding = arr_2d_with_padding_empty.slice_mut(s![0..data.n_frames().get(), ..]);
-        arr_2d_with_padding.assign(&arr_2d);
-        Ok((arr_2d_with_padding_empty, data.n_frames().get()))
-    } else {
-        //Can we pass more than max_frames?
-        Ok((arr_2d, data.n_frames().get()))
-    }
+    Ok((arr_2d, data.n_frames().get()))
+    //TODO: Move to batch-wise padding
+    // if data.n_frames() < NonZero::new(max_frames).unwrap() {
+    //     let mut arr_2d_with_padding_empty = Array2::<f64>::from_elem((max_frames, data.n_bins().get()), -80.0);
+    //     let mut arr_2d_with_padding = arr_2d_with_padding_empty.slice_mut(s![0..data.n_frames().get(), ..]);
+    //     arr_2d_with_padding.assign(&arr_2d);
+    //     Ok((arr_2d_with_padding_empty, data.n_frames().get()))
+    // } else {
+    //     //Can we pass more than max_frames?
+    //     Ok((arr_2d, data.n_frames().get()))
+    // }
 }
 
 pub fn wav_duration(path: &Path) -> Result<f32, Error>{
